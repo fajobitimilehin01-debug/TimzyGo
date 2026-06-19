@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TimzyGo — Your File Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+<div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+ 
+<nav class="navbar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg viewBox="0 0 32 32" width="22" height="22">
+        <path d="M16 2 L29 9 L29 23 L16 30 L3 23 L3 9 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M16 2 L16 30 M3 9 L29 23 M29 9 L3 23" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+        <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="brand-name">Timzy<span class="brand-accent">Go</span></span>
+  </div>
+  <span class="nav-status"><span class="status-dot"></span>Local vault online</span>
+</nav>
+ 
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="eyebrow-dot"></span>File storage, reinvented for you</span>
+    <h1 class="hero-title">Your files.<br><span class="gradient-text">Your move.</span></h1>
+    <p class="hero-sub">TimzyGo is your personal vault for ebooks and files — upload, organize, and pull them back down in seconds. Stored locally, secured to this browser, ready whenever you are.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" id="statCount">0</span>
+        <span class="stat-label">Files vaulted</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="statSize">0 B</span>
+        <span class="stat-label">Total stored</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">On your device</span>
+      </div>
+    </div>
+  </div>
+</header>
+ 
+<main class="content">
+ 
+  <section class="dropzone-wrap">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a file to your vault">
+      <input type="file" id="fileInput" multiple hidden>
+      <div class="dropzone-glow" aria-hidden="true"></div>
+      <div class="dropzone-art" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="48" height="48">
+          <path d="M32 6 L32 38 M20 24 L32 12 L44 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10 42 L10 52 L54 52 L54 42" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="dropzone-title">Drop a file into your vault</p>
+      <p class="dropzone-sub">Drag &amp; drop, or <span class="link-text">click to browse</span></p>
+    </div>
+    <div id="uploadQueue" class="upload-queue" aria-live="polite"></div>
+  </section>
+ 
+  <section class="shelf-section">
+    <div class="shelf-header">
+      <h2>Your vault <span id="bookCount" class="count-pill">0</span></h2>
+      <div class="shelf-controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="16" height="16" class="search-icon"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="searchBox" placeholder="Search files…" aria-label="Search your vault">
+        </div>
+        <button id="sortBtn" class="ghost-btn" data-mode="recent" title="Change sort order">Recently added</button>
+      </div>
+    </div>
+ 
+    <div id="emptyState" class="empty-state">
+      <svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true">
+        <rect x="20" y="30" width="60" height="46" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M20 40 L80 40" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="50" cy="58" r="9" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M50 53 L50 63 M46 58 L54 58" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <p>Your vault is empty. Upload a file above to get started.</p>
+    </div>
+ 
+    <div id="shelfGrid" class="shelf-grid"></div>
+  </section>
+ 
+</main>
+ 
+<footer class="site-footer">
+  <div class="footer-mark">
+    <svg viewBox="0 0 32 32" width="16" height="16"><path d="M16 2 L29 9 L29 23 L16 30 L3 23 L3 9 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    TimzyGo
+  </div>
+  <p>Everything lives in this browser, on this device. Close the tab — your vault will still be here next time.</p>
+</footer>
+ 
+<div id="toast" class="toast" aria-live="polite"></div>
+ 
+<script src="script.js"></script>
+</body>
+</html>
